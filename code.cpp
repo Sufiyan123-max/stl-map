@@ -1,25 +1,22 @@
 #include<iostream>
-#include<vector>
-#include<list>
+#include<map>
 using namespace std;
-
 int main() {
-    // vector<int> vec = {1, 2, 3, 4, 5};
-    // vector<int>::iterator it;
-    // for(it = vec.begin(); it != vec.end(); it++) {
-    //     cout << *(it)<< " ";
-    // }
-    // vector<int>::reverse_iterator it;
-  //   for(auto it = vec.rbegin(); it != vec.rend(); it++) {
-  //       cout << *(it)<< " ";
-  //   }
-  //   cout << endl;
-  // return 0;
-  list<int> l = {1,2,3,4,5};
-
-  for(int val : l) {
-    cout<<val<<" ";
-  }
-  cout<<endl;
-  return 0;
+    map<string,int> m;
+    m["tv"] = 100;
+    m["laptop"] = 100;
+    m["headphones"] = 50;
+    // m.insert({"camera",25});
+    m.emplace("kohli",18);
+    m.erase("tv");
+    for(auto p:m) {
+        cout<<p.first<<" "<<p.second<<endl;
+    }
+    // cout<<"count =" <<m["tv"]<<endl;
+    if(m.find("camera") != m.end()) {
+        cout<<"found\n";
+    } else {
+        cout<<"not found\n";
+    }
+    return 0;
 }
